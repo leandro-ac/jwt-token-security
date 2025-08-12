@@ -3,6 +3,9 @@ const express = require("express");
 const jwt = require("jsonwebtoken");
 const bodyParser = require("body-parser");
 
+// Importa o middleware externo
+const authenticateToken = require('./middlewares/auth');
+
 const app = express();
 app.use(bodyParser.json());
 
@@ -37,26 +40,8 @@ app.post("/login", (req, res) => {
   res.json({ token });
 });
 
-// Middleware para verificar token
-function verifyToken(req, res, next) {
-  const authHeader = req.headers["authorization"];
-  const token = authHeader && authHeader.split(" ")[1];
-
-  if (!token) {
-    return res.status(403).send("Token não fornecido");
-  }
-
-  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-    if (err) {
-      return res.status(401).send("Token inválido");
-    }
-    req.user = decoded;
-    next();
-  });
-}
-
-// Rota protegida
-app.get("/protected", verifyToken, (req, res) => {
+// Rota protegida usando middleware externo
+app.get("/protected", authenticateToken, (req, res) => {
   res.json({
     message: "Acesso autorizado",
     user: req.user
