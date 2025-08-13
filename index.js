@@ -3,8 +3,8 @@ const express = require("express");
 const jwt = require("jsonwebtoken");
 const bodyParser = require("body-parser");
 
-// Importa o middleware externo
-const authenticateToken = require('./middlewares/auth');
+const authenticateToken = require("./middlewares/auth");
+const vulnerableRoute = require("./routes/vulnerable");
 
 const app = express();
 app.use(bodyParser.json());
@@ -47,6 +47,9 @@ app.get("/protected", authenticateToken, (req, res) => {
     user: req.user
   });
 });
+
+// Rota vulnerável simulando falha de verificação
+app.use("/vulnerable", vulnerableRoute);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
