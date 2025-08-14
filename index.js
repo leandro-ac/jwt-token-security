@@ -5,7 +5,6 @@ const bodyParser = require("body-parser");
 
 const authenticateToken = require("./middlewares/auth");
 const vulnerableRoute = require("./routes/vulnerable");
-const safeRoute = require("./routes/safe");
 
 const app = express();
 app.use(bodyParser.json());
@@ -51,9 +50,6 @@ app.get("/protected", authenticateToken, (req, res) => {
 
 // Rota vulnerável simulando falha de verificação
 app.use("/vulnerable", vulnerableRoute);
-
-// Rota segura: valida token corretamente
-app.use("/safe", safeRoute);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
