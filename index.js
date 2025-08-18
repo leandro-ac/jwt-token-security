@@ -5,8 +5,8 @@ const bodyParser = require("body-parser");
 const fs = require("fs");
 const https = require("https");
 
-const authenticateToken = require("./middlewares/auth");
 const vulnerableRoute = require("./routes/vulnerable");
+const protectedRoute = require("./routes/protected"); // nova importação
 
 const app = express();
 app.use(bodyParser.json());
@@ -42,15 +42,8 @@ app.post("/login", (req, res) => {
   res.json({ token });
 });
 
-// Rota protegida usando middleware externo
-app.get("/protected", authenticateToken, (req, res) => {
-  res.json({
-    message: "Acesso autorizado",
-    user: req.user
-  });
-});
-
-// Rota vulnerável simulando falha de verificação
+// Rotas externas
+app.use("/protected", protectedRoute);
 app.use("/vulnerable", vulnerableRoute);
 
 // Servidor HTTP
