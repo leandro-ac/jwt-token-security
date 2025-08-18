@@ -10,8 +10,8 @@ curl -X POST http://localhost:3000/login \
 
 ## Testar em Rota Vulnerável
 curl -X GET http://localhost:3000/vulnerable \
-  -H "Authorization: Bearer <TOKEN GERADO>"
+  -H "Authorization: Bearer TOKEN GERADO"
 
 ## Testar em Rota Protegida
 curl -X GET http://localhost:3000/protected \
-  -H "Authorization: Bearer <TOKEN GERADO>"
+  -H "Authorization: Bearer TOKEN GERADO"
